@@ -1,0 +1,35 @@
+<%= turbo_frame_tag "machine_details" do %>
+
+  <div class="space-y-4">
+
+    <h2 class="text-2xl font-bold">
+      <%= @machine.name %>
+    </h2>
+
+    <div class="border rounded-lg p-4 space-y-3">
+
+      <p>
+        <strong>Serial Number:</strong>
+        <%= @machine.serial_number %>
+      </p>
+
+      <p>
+        <strong>Location:</strong>
+        <%= @machine.location %>
+      </p>
+
+      <p>
+        <strong>Status:</strong>
+        <%= @machine.status %>
+      </p>
+
+    </div>
+
+    <%= link_to "Back to Dashboard",
+      root_path,
+      data: { turbo_frame: "machine_details" },
+      class: "text-blue-600 underline" %>
+
+  </div>
+
+<% end %>

@@ -1,0 +1,60 @@
+<%= turbo_frame_tag "machine_modal" do %>
+
+  <div class="bg-white rounded-xl shadow-xl p-6">
+
+    <div class="flex justify-between items-center mb-6">
+      <h2 class="text-xl font-bold">Add New Machine</h2>
+
+      <%= link_to "✕", root_path,
+          data: { turbo_frame: "machine_modal" },
+          class: "text-gray-500" %>
+    </div>
+
+    <%= form_with model: @machine do |form| %>
+
+      <% if @machine.errors.any? %>
+        <div class="bg-red-50 text-red-600 p-3 rounded mb-4">
+          <% @machine.errors.full_messages.each do |error| %>
+            <p><%= error %></p>
+          <% end %>
+        </div>
+      <% end %>
+
+      <div class="space-y-4">
+
+        <div>
+          <%= form.label :name %>
+          <%= form.text_field :name,
+              class: "w-full border rounded-lg p-2" %>
+        </div>
+
+        <div>
+          <%= form.label :serial_number %>
+          <%= form.text_field :serial_number,
+              class: "w-full border rounded-lg p-2" %>
+        </div>
+
+        <div>
+          <%= form.label :location %>
+          <%= form.text_field :location,
+              class: "w-full border rounded-lg p-2" %>
+        </div>
+
+        <div>
+          <%= form.label :status %>
+          <%= form.select :status,
+              Machine.statuses.keys.map { |s| [s.humanize, s] },
+              {},
+              class: "w-full border rounded-lg p-2" %>
+        </div>
+
+        <%= form.submit "Create Machine",
+            class: "w-full bg-blue-600 text-white rounded-lg p-3" %>
+
+      </div>
+
+    <% end %>
+
+  </div>
+
+<% end %>
