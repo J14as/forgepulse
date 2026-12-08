@@ -5,7 +5,8 @@ class MachinesController < ApplicationController
 
   def new
     @machine = Machine.new
-  end 
+  end
+
   def create
     @machine = Machine.new(machine_params)
 
@@ -15,8 +16,8 @@ class MachinesController < ApplicationController
       render :new
     end
   end
+
   def show
-    Rails.logger.info "Turbo Frame: #{request.headers['Turbo-Frame']}"
     @machine = Machine.find(params[:id])
   end
 
